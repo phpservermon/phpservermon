@@ -2,7 +2,7 @@
 	<noscript><div hidden></noscript>
 	<div class="float-right btn-group btn-group-sm mb-3" role="group">
 		<button type="button" class="btn btn-secondary {% if block_layout_active %} active {% endif %}" 
-			id="block-layout" aria-label="Block layout" 
+			id="block-layout"{% if public_page %} data-public-layout{% endif %} aria-label="Block layout"
 			onclick="psm_saveLayout(0)">
 			<i class="fas fa-th"></i>
 		</button>
