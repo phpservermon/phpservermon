@@ -119,7 +119,7 @@ setInterval(function() {
 		url:"?",
 		success: function(html, status) {
 			$("#content").html(html);
-			psm_setLayout({{ layout }});
+			psm_setLayout($("#table-layout").hasClass("active"));
 		}
 	});
 }, {{ auto_refresh_seconds }} * 1000);

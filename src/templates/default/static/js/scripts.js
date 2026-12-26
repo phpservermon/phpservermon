@@ -40,14 +40,18 @@ $().ready(function () {
 	});
 
 	if ($('#list-layout').length > 0) {
-		$("#list-layout").hide();
-		$("#flow-layout").hide();
-		if ($("#list-layout").hasClass('active')) {
-			$("#list-layout").show();
+		var list = $("#list-layout").hasClass('active');
+		if ($("#block-layout").is("[data-public-layout]")) {
+			try {
+				var saved = localStorage.getItem('psm_public_layout');
+				if (saved === '0' || saved === '1') {
+					list = saved === '1';
+				}
+			} catch (error) {
+				// Storage may be disabled. Use the layout rendered by the server.
+			}
 		}
-		if ($("#flow-layout").hasClass('active')) {
-			$("#flow-layout").show();
-		}
+		psm_setLayout(list);
 	}
 	$('#label').focus();
 });
@@ -153,7 +157,16 @@ function psm_setLayout(layout) {
 }
 
 function psm_saveLayout(layout) {
-	psm_setLayout(layout)
+	psm_setLayout(layout);
+
+	if ($("#block-layout").is("[data-public-layout]")) {
+		try {
+			localStorage.setItem('psm_public_layout', layout);
+		} catch (error) {
+			// Keep the current layout even when the browser blocks storage.
+		}
+		return;
+	}
 
 	var params = {
 		action: 'saveLayout',
